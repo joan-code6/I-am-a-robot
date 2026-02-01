@@ -1,0 +1,47 @@
+{
+  "name": "i-am-a-robot",
+  "version": "1.0.0",
+  "description": "A reverse CAPTCHA component that verifies users are robots by requiring them to solve extremely hard math problems in limited time",
+  "main": "dist/index.js",
+  "module": "dist/index.esm.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist",
+    "src"
+  ],
+  "scripts": {
+    "build": "tsc && npm run build:esm",
+    "build:esm": "tsc --module esnext --outDir dist --declaration",
+    "dev": "tsc --watch",
+    "prepare": "npm run build"
+  },
+  "keywords": [
+    "captcha",
+    "robot-verification",
+    "react",
+    "component",
+    "i-am-a-robot",
+    "iaar"
+  ],
+  "author": "",
+  "license": "MIT",
+  "peerDependencies": {
+    "react": "^16.8.0 || ^17.0.0 || ^18.0.0",
+    "react-dom": "^16.8.0 || ^17.0.0 || ^18.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.0.0",
+    "@types/react-dom": "^18.0.0",
+    "react": "^18.0.0",
+    "react-dom": "^18.0.0",
+    "typescript": "^5.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/joan-code6/i-am-a-robot"
+  },
+  "bugs": {
+    "url": "https://github.com/joan-code6/i-am-a-robot/issues"
+  },
+  "homepage": "https://github.com/joan-code6/i-am-a-robot"
+}

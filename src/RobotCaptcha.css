@@ -1,0 +1,409 @@
+.robot-captcha {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 260px;
+  font-family: 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+  padding: 18px;
+}
+
+.robot-captcha.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #6b7280;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.captcha-container {
+  width: 100%;
+  max-width: 540px;
+  background: #ffffff;
+  border: 1px solid rgba(0,0,0,0.08);
+  border-radius: 8px;
+  padding: 18px 18px 16px 18px;
+  box-shadow: 0 6px 18px rgba(16,24,40,0.08);
+  position: relative;
+  overflow: visible;
+}
+
+/* Dark mode overrides */
+.robot-captcha.dark .captcha-container {
+  background: linear-gradient(180deg,#071022,#0f1724);
+  border: 1px solid rgba(255,255,255,0.04);
+  box-shadow: 0 6px 22px rgba(2,6,23,0.7);
+}
+
+.robot-captcha.dark .captcha-title {
+  color: #e6eef9;
+}
+
+.robot-captcha.dark .captcha-subtitle {
+  color: #9fb0c8;
+}
+
+.robot-captcha.dark .captcha-brand {
+  color: #9aaec4;
+}
+
+.robot-captcha.dark .captcha-checkbox {
+  background: linear-gradient(180deg,#0b1228,#08101f);
+  border: 1px solid rgba(255,255,255,0.06);
+  color: #9fb0c8;
+}
+
+.robot-captcha.dark .captcha-checkbox.checked {
+  background: linear-gradient(180deg,#1a73e8,#1765d8);
+  color: #fff;
+}
+
+.robot-captcha.dark .status-message.success {
+  background: linear-gradient(135deg, rgba(34, 197, 94, 0.12) 0%, rgba(22, 163, 74, 0.06) 100%);
+  border-color: rgba(34,197,94,0.12);
+}
+
+.robot-captcha.dark .status-message.failure {
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.12) 0%, rgba(220, 38, 38, 0.06) 100%);
+  border-color: rgba(239,68,68,0.12);
+}
+
+.robot-captcha.dark .problem-text {
+  background: linear-gradient(180deg,#071126,#08101a);
+  border: 1px solid rgba(255,255,255,0.04);
+  color: #e6eef9;
+}
+
+.robot-captcha.dark .tiles {
+  gap: 10px;
+}
+
+.robot-captcha.dark .tile {
+  background: linear-gradient(180deg,#071126,#0b1220);
+  border: 1px solid rgba(255,255,255,0.02);
+  color: #9fb0c8;
+}
+
+.robot-captcha.dark .answer-input {
+  background: #08101a;
+  border: 1px solid rgba(255,255,255,0.04);
+  color: #e6eef9;
+}
+
+.robot-captcha.dark .submit-button {
+  background: linear-gradient(180deg,#246be8,#1a5bd6);
+  color: #fff;
+}
+
+.robot-captcha.dark .submit-button:disabled {
+  background: linear-gradient(180deg,#0b1320,#0b1320);
+  color: #6b7280;
+}
+
+.robot-captcha.dark .reset-button {
+  border: 1px solid rgba(255,255,255,0.04);
+  color: #dbeafe;
+  background: transparent;
+}
+
+.robot-captcha.dark .timer-text {
+  color: #9fb0c8;
+}
+
+.robot-captcha.dark .progress-bar {
+  background: rgba(255,255,255,0.03);
+}
+
+.captcha-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(circle at 20% 50%, rgba(59, 130, 246, 0.05) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(236, 72, 153, 0.05) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.captcha-container > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Header */
+.captcha-header {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.captcha-checkbox {
+    width: 56px;
+    height: 56px;
+    border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid rgba(0,0,0,0.12);
+  background: #ffffff;
+  transition: all 240ms cubic-bezier(.2,.8,.2,1);
+}
+
+.captcha-checkbox.checked {
+    background: linear-gradient(180deg,#1a73e8,#1765d8);
+    border-color: rgba(26,115,232,0.9);
+    color: #fff;
+  box-shadow: 0 4px 12px rgba(26,115,232,0.18);
+}
+
+.captcha-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+  color: #111827;
+}
+
+.captcha-subtitle {
+  margin: 0;
+  font-size: 13px;
+  color: #6b7280;
+}
+
+.captcha-brand {
+  margin-left: auto;
+  font-size: 11px;
+  color: #9ca3af;
+}
+
+/* Status Messages */
+.status-message {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  margin-bottom: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  animation: slideIn 220ms ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.status-message.success {
+  background: linear-gradient(135deg, rgba(34, 197, 94, 0.2) 0%, rgba(22, 163, 74, 0.1) 100%);
+  border: 1px solid rgba(34, 197, 94, 0.3);
+  color: #86efac;
+}
+
+.status-message.failure {
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.2) 0%, rgba(220, 38, 38, 0.1) 100%);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  color: #fca5a5;
+}
+
+.status-message.expired {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.2) 0%, rgba(217, 119, 6, 0.1) 100%);
+  border: 1px solid rgba(245, 158, 11, 0.3);
+  color: #fbbf24;
+}
+
+.check-mark,
+.x-mark {
+  font-size: 18px;
+  display: inline-block;
+}
+
+@keyframes popIn {
+  0% {
+    transform: scale(0);
+  }
+  50% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Problem Section */
+.problem-section {
+  margin-bottom: 14px;
+}
+
+.problem-text {
+  background: linear-gradient(180deg,#f8fafc,#ffffff);
+  border: 1px solid rgba(0,0,0,0.06);
+  border-radius: 6px;
+  padding: 14px;
+  font-size: 20px;
+  font-weight: 600;
+  color: #111827;
+  text-align: center;
+  margin-bottom: 12px;
+  letter-spacing: 0.4px;
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.tile {
+  background: #f3f4f6;
+  border: 1px solid rgba(0,0,0,0.04);
+  height: 70px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #6b7280;
+  font-weight: 700;
+}
+
+/* Input Group */
+.input-group {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.answer-input {
+  flex: 1;
+  padding: 10px 12px;
+  border: 1px solid rgba(0,0,0,0.08);
+  border-radius: 4px;
+  background: #fff;
+  color: #111827;
+  font-size: 14px;
+  font-weight: 500;
+  transition: box-shadow 200ms ease, border-color 200ms ease;
+}
+
+.answer-input:focus {
+  outline: none;
+  border-color: rgba(26,115,232,0.85);
+  box-shadow: 0 6px 14px rgba(26,115,232,0.12);
+}
+
+.answer-input:disabled {
+  background: rgba(30, 41, 59, 0.3);
+  color: rgba(241, 245, 249, 0.5);
+  cursor: not-allowed;
+}
+
+.submit-button {
+  padding: 10px 18px;
+  background: linear-gradient(180deg,#1a73e8,#1765d8);
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+
+.submit-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(26,115,232,0.16);
+}
+
+.submit-button:active:not(:disabled) {
+  transform: translateY(0);
+  box-shadow: 0 2px 10px rgba(59, 130, 246, 0.3);
+}
+
+.submit-button:disabled {
+  background: linear-gradient(180deg,#e6edf8,#eef6ff);
+  color: #9ca3af;
+  cursor: not-allowed;
+}
+
+/* Timer Section */
+.timer-section {
+  margin-bottom: 12px;
+}
+
+.timer-text {
+  text-align: left;
+  color: #6b7280;
+  font-size: 12px;
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 6px;
+  background: #eef2ff;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 100%;
+  transition: width 140ms linear, background-color 200ms ease;
+  border-radius: 12px;
+}
+
+/* Reset Button */
+.reset-button {
+  width: 100%;
+  padding: 10px 12px;
+  background: transparent;
+  border: 1px solid rgba(0,0,0,0.06);
+  color: #111827;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.reset-button:hover {
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.5) 0%, rgba(139, 92, 246, 0.5) 100%);
+  border-color: rgba(59, 130, 246, 0.6);
+  box-shadow: 0 0 15px rgba(59, 130, 246, 0.2);
+}
+
+.reset-button:active {
+  transform: scale(0.98);
+}
+
+/* Responsive */
+@media (max-width: 520px) {
+  .captcha-container {
+    padding: 14px;
+  }
+
+  .captcha-header {
+    gap: 10px;
+  }
+
+  .tiles {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .input-group {
+    flex-direction: column;
+  }
+
+  .submit-button {
+    width: 100%;
+  }
+}
